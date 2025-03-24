@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: advocacy_circle_db
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: advocacy_circle
+      MYSQL_USER: advocacyadmin
+      MYSQL_PASSWORD: YourStrongPassword123!
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./db-schema.sql:/docker-entrypoint-initdb.d/1-schema.sql
+      - ./api/scripts/seedDb.js:/docker-entrypoint-initdb.d/2-seed.js
+    command: --default-authentication-plugin=mysql_native_password
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    container_name: advocacy_circle_api
+    environment:
+      DB_HOST: mysql
+      DB_USER: advocacyadmin
+      DB_PASSWORD: YourStrongPassword123!
+      DB_NAME: advocacy_circle
+      NODE_ENV: development
+      DEBUG: "true"
+      JWT_SECRET: "advocacyPortalSecretKey123"
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./api:/usr/src/app/api
+      - ./client:/usr/src/app/client
+      - /usr/src/app/node_modules
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+volumes:
+  mysql_data: 

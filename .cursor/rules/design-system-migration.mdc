@@ -1,0 +1,477 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# Advocacy Circle Design System Migration Guide
+
+## 1. Introduction
+
+This document outlines the migration strategy for implementing the new design system in our "Advocacy Circle" platform based on the Vite/React tech stack. Our goal is to create a consistent, accessible, and scalable UI that reflects our brand identity while improving user experience.
+
+## 2. Current Schema & Architecture
+
+Our application is built around a gamified advocacy platform with the following core entities:
+
+- **Users**: Members with profiles, points, tiers, and referral capabilities
+- **Challenges**: Activities users can complete to earn points
+- **Badges**: Achievements users can display on their profiles
+- **Rewards**: Items users can redeem using earned points
+- **Tiers**: Levels that users progress through based on points
+
+## 3. New Design System Elements
+
+Based on the provided design reference, our new design system includes:
+
+### 3.1 Color Palette
+
+- **Primary**: Teal (#2DD4BF or similar)
+- **Secondary**: Blue (#3B82F6 or similar)
+- **Background**: Light blue for sections (#EFF6FF)
+- **Text**: Dark (#1F2937 for headings, #4B5563 for body)
+- **Accent Colors**: Orange/gold for highlights, purple for special features
+
+### 3.2 Typography
+
+- **Headings**: Sans-serif, medium weight
+- **Body**: Clean, readable sans-serif
+- **Font Scale**:
+  - XL: 24px (section headings)
+  - L: 18px (card headings)
+  - M: 16px (default body)
+  - S: 14px (captions, metadata)
+
+### 3.3 Components
+
+#### Base Components
+
+- **Buttons**:
+  - Primary: Teal background, white text, rounded corners
+  - Secondary: White background, teal border, teal text
+  - Text-only: No background, teal text
+  
+- **Cards**:
+  - Content cards: White background, subtle shadow
+  - Feature cards: Gradient background or colored border
+  
+- **Icons**:
+  - Consistent line weight
+  - Rounded style matching the overall aesthetic
+  
+- **Inputs**:
+  - Text fields with subtle borders
+  - Dropdown selects
+  - Radio and checkbox inputs
+
+#### Composite Components
+
+- **Profile Cards**: Showing user image, name, and role
+- **Activity Feed Items**: Cards showing user activities
+- **Challenge Cards**: Cards displaying available challenges
+- **Stats Visualizations**: Charts and graphs for analytics (like the 30% progress circle)
+- **Navigation**: Top bar with logo and main sections
+- **Tier Badges**: Visual representation of user tiers
+
+## 4. Migration Strategy
+
+### 4.1 Component Library Setup
+
+```jsx
+// Create a components directory structure
+/src
+  /components
+    /base             // Foundational components
+      Button.jsx
+      Card.jsx
+      Input.jsx
+      Typography.jsx
+    /composite        // Complex components
+      ProfileCard.jsx
+      ActivityCard.jsx
+      ChallengeCard.jsx
+    /layouts          // Page layouts
+      DashboardLayout.jsx
+      ProfileLayout.jsx
+    /theme            // Theme configuration
+      ThemeProvider.jsx
+      colors.js
+      typography.js
+      spacing.js
+```
+
+### 4.2 Theme Configuration
+
+```jsx
+// colors.js
+export const colors = {
+  primary: {
+    main: '#2DD4BF',
+    light: '#A5F3FC',
+    dark: '#0E7490',
+  },
+  secondary: {
+    main: '#3B82F6',
+    light: '#BFDBFE',
+    dark: '#1E40AF',
+  },
+  neutral: {
+    100: '#F3F4F6',
+    200: '#E5E7EB',
+    300: '#D1D5DB',
+    400: '#9CA3AF',
+    500: '#6B7280',
+    600: '#4B5563',
+    700: '#374151',
+    800: '#1F2937',
+    900: '#111827',
+  },
+  accent: {
+    orange: '#F59E0B',
+    purple: '#8B5CF6',
+  },
+  success: '#10B981',
+  warning: '#F59E0B',
+  error: '#EF4444',
+  background: {
+    default: '#FFFFFF',
+    paper: '#F9FAFB',
+    alt: '#EFF6FF',
+  }
+};
+```
+
+### 4.3 Implementation Phases
+
+#### Phase 1: Foundation (Weeks 1-2)
+
+- Set up the theme provider and global styles
+- Implement base components (Button, Card, Typography, Inputs)
+- Create reusable layout components
+
+#### Phase 2: User Interface (Weeks 3-4)
+
+- Implement the navigation and overall page structure
+- Create dashboard layouts
+- Build user profile components
+- Implement activity feed
+
+#### Phase 3: Features (Weeks 5-7)
+
+- Build challenge components
+- Implement rewards interface
+- Create badge system UI
+- Develop tier visualization
+
+#### Phase 4: Refinement & Testing (Weeks 8-9)
+
+- Conduct usability testing
+- Implement responsive adjustments
+- Optimize performance
+- Fix visual inconsistencies
+
+## 5. Component Examples
+
+### Button Component
+
+```jsx
+// Button.jsx
+import React from 'react';
+import styled from 'styled-components';
+import { colors } from '../theme/colors';
+
+const ButtonVariants = {
+  primary: {
+    background: colors.primary.main,
+    color: '#FFFFFF',
+    border: 'none',
+    hoverBg: colors.primary.dark,
+  },
+  secondary: {
+    background: 'transparent',
+    color: colors.primary.main,
+    border: `1px solid ${colors.primary.main}`,
+    hoverBg: colors.primary.light,
+  },
+  text: {
+    background: 'transparent',
+    color: colors.primary.main,
+    border: 'none',
+    hoverBg: colors.primary.light,
+  },
+};
+
+const ButtonBase = styled.button`
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: 500;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  
+  background: ${props => ButtonVariants[props.variant].background};
+  color: ${props => ButtonVariants[props.variant].color};
+  border: ${props => ButtonVariants[props.variant].border};
+  
+  &:hover {
+    background: ${props => ButtonVariants[props.variant].hoverBg};
+  }
+  
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  
+  ${props => props.fullWidth && 'width: 100%;'}
+`;
+
+export const Button = ({ 
+  children, 
+  variant = 'primary', 
+  icon,
+  fullWidth = false,
+  ...props 
+}) => {
+  return (
+    <ButtonBase 
+      variant={variant} 
+      fullWidth={fullWidth}
+      {...props}
+    >
+      {icon && icon}
+      {children}
+    </ButtonBase>
+  );
+};
+```
+
+### Challenge Card Component
+
+```jsx
+// ChallengeCard.jsx
+import React from 'react';
+import styled from 'styled-components';
+import { Card } from '../base/Card';
+import { Typography } from '../base/Typography';
+import { Button } from '../base/Button';
+import { colors } from '../theme/colors';
+
+const StyledCard = styled(Card)`
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  max-width: 320px;
+`;
+
+const CardImage = styled.div`
+  height: 160px;
+  background-image: url(${props => props.src});
+  background-size: cover;
+  background-position: center;
+`;
+
+const CardContent = styled.div`
+  padding: 16px;
+`;
+
+const CardFooter = styled.div`
+  padding: 12px 16px;
+  border-top: 1px solid ${colors.neutral[200]};
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+`;
+
+const Points = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: ${colors.accent.orange};
+  font-weight: 600;
+`;
+
+export const ChallengeCard = ({
+  title,
+  description,
+  imageUrl,
+  category,
+  points,
+  onClick
+}) => {
+  return (
+    <StyledCard>
+      {imageUrl && <CardImage src={imageUrl} />}
+      <CardContent>
+        <Typography variant="subtitle1" color={colors.neutral[500]} style={{ marginBottom: 4 }}>
+          {category}
+        </Typography>
+        <Typography variant="h4" style={{ marginBottom: 8 }}>
+          {title}
+        </Typography>
+        <Typography variant="body2" color={colors.neutral[600]}>
+          {description}
+        </Typography>
+      </CardContent>
+      <CardFooter>
+        <Points>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" 
+                  fill="currentColor" />
+          </svg>
+          {points} points
+        </Points>
+        <Button variant="text" onClick={onClick}>
+          View Challenge
+        </Button>
+      </CardFooter>
+    </StyledCard>
+  );
+};
+```
+
+## 6. Integration with Data Schema
+
+### User Profile Integration
+
+The User Profile components will bind to the Users and User_Badges tables:
+
+```jsx
+// UserProfile.jsx example snippet
+const UserProfile = ({ userId }) => {
+  const [userData, setUserData] = useState(null);
+  const [userBadges, setUserBadges] = useState([]);
+  
+  useEffect(() => {
+    // Fetch user data
+    api.getUser(userId)
+      .then(data => setUserData(data))
+      .catch(err => console.error(err));
+      
+    // Fetch user badges
+    api.getUserBadges(userId)
+      .then(data => setUserBadges(data))
+      .catch(err => console.error(err));
+  }, [userId]);
+  
+  // Tier calculation - maps to Tiers table
+  const userTier = useMemo(() => {
+    if (!userData) return null;
+    return getTierByAdvocacyTier(userData.advocacyTier);
+  }, [userData]);
+  
+  return (
+    // Profile UI implementation using the design system
+  );
+};
+```
+
+### Challenge List Integration
+
+The Challenge List will bind to the Challenges table:
+
+```jsx
+// ChallengeList.jsx example snippet
+const ChallengeList = ({ category, requiredTier }) => {
+  const [challenges, setChallenges] = useState([]);
+  
+  useEffect(() => {
+    // Fetch challenges using filters from the schema fields
+    api.getChallenges({ 
+      category, 
+      requiredTier,
+      isActive: true,
+      startDate: { lte: new Date() },
+      endDate: { gte: new Date() }
+    })
+      .then(data => setChallenges(data))
+      .catch(err => console.error(err));
+  }, [category, requiredTier]);
+  
+  return (
+    <Grid>
+      {challenges.map(challenge => (
+        <ChallengeCard
+          key={challenge.challengeId}
+          title={challenge.title}
+          description={challenge.description}
+          imageUrl={challenge.imageUrl}
+          category={challenge.category}
+          points={challenge.pointsValue}
+        />
+      ))}
+    </Grid>
+  );
+};
+```
+
+## 7. Recommended Libraries
+
+- **Styled Components**: For component-level styling
+- **Tailwind CSS** (optional): For utility classes
+- **Radix UI**: For accessible primitives
+- **React Icons**: For consistent icon set
+- **React Query**: For data fetching and caching
+- **React Router**: For navigation
+- **Framer Motion**: For smooth animations
+
+## 8. Accessibility Guidelines
+
+- Maintain a minimum contrast ratio of 4.5:1 for text
+- Implement keyboard navigation for all interactive elements
+- Add appropriate ARIA labels to components
+- Support screen reader compatibility
+- Ensure all form elements have proper labels
+- Provide focus indicators for interactive elements
+
+## 9. Performance Considerations
+
+- Implement code splitting by routes
+- Optimize image loading with proper sizing and formats
+- Use React memo to prevent unnecessary re-renders
+- Implement virtualization for long lists
+- Use skeleton loaders for better perceived performance
+
+## 10. Testing Strategy
+
+- **Unit Tests**: Test individual components in isolation
+- **Integration Tests**: Test component interactions
+- **Visual Regression Tests**: Ensure design consistency
+- **Accessibility Tests**: Verify a11y compliance
+- **User Testing**: Get feedback from actual users
+
+## 11. Documentation
+
+Each component should be documented with:
+
+- Usage examples
+- Props API
+- Design variations
+- Accessibility information
+- Related components
+
+Establish a Storybook instance to showcase all components.
+
+## 12. Rollout Plan
+
+1. **Development**: Build and test components in isolation
+2. **Integration**: Implement in feature branches
+3. **Review**: Conduct design and code reviews
+4. **Testing**: Test integrated systems
+5. **Deployment**: Gradual rollout to production
+6. **Monitoring**: Track user feedback and metrics
+7. **Iteration**: Refine based on real-world usage
+
+## 13. Migration Checklist
+
+- [ ] Set up design tokens and theme configurations
+- [ ] Implement core component library
+- [ ] Create page layouts and templates
+- [ ] Update each feature one by one
+- [ ] Ensure responsive design
+- [ ] Conduct accessibility audit
+- [ ] Perform performance testing
+- [ ] Update documentation
+- [ ] Train development team on new system

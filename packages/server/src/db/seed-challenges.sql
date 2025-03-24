@@ -1,0 +1,9 @@
+-- Insert mock challenges data
+INSERT INTO Challenges (challengeId, title, description, category, pointsValue, isFeature, startDate, endDate, maxParticipants, requiredTier, completionType, imageUrl)
+VALUES
+(UUID(), 'Share Your Success Story', 'Tell us how our product helped you succeed. Share a brief success story highlighting the impact on your work.', 'Testimonial', 150, TRUE, NOW(), DATE_ADD(NOW(), INTERVAL 30 DAY), 100, 1, 'text', 'https://source.unsplash.com/random/300x200/?success'),
+(UUID(), 'Create a Product Tutorial', 'Create a step-by-step tutorial showing how to use one of our product features. Include screenshots and clear instructions.', 'Content', 200, TRUE, NOW(), DATE_ADD(NOW(), INTERVAL 25 DAY), 50, 1, 'document', 'https://source.unsplash.com/random/300x200/?tutorial'),
+(UUID(), 'Social Media Mention', 'Mention us in a social media post describing your favorite feature of our product. Tag us and include the campaign hashtag.', 'Social', 100, TRUE, NOW(), DATE_ADD(NOW(), INTERVAL 14 DAY), NULL, 1, 'link', 'https://source.unsplash.com/random/300x200/?social'),
+(UUID(), 'Complete Product Survey', 'Help us improve by completing a short 5-minute survey about your experience with our product.', 'Feedback', 75, FALSE, NOW(), DATE_ADD(NOW(), INTERVAL 21 DAY), NULL, 1, 'form', 'https://source.unsplash.com/random/300x200/?survey'),
+(UUID(), 'Attend Virtual Event', 'Join our upcoming virtual event on product innovations and new features. Register and attend the full session.', 'Event', 125, FALSE, NOW(), DATE_ADD(NOW(), INTERVAL 10 DAY), 200, 2, 'verification', 'https://source.unsplash.com/random/300x200/?event'),
+(UUID(), 'Record a Video Testimonial', 'Create a short 1-minute video sharing how our product has improved your workflow or solved a problem for you.', 'Testimonial', 250, TRUE, NOW(), DATE_ADD(NOW(), INTERVAL 30 DAY), 25, 2, 'video', 'https://source.unsplash.com/random/300x200/?video'); 

@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --primary-main: #2DD4BF;
+    --primary-light: #A5F3FC;
+    --primary-dark: #0E7490;
+    --secondary-main: #3B82F6;
+    --secondary-light: #BFDBFE;
+    --secondary-dark: #1E40AF;
+    --accent-orange: #F59E0B;
+    --accent-purple: #8B5CF6;
+    --success: #10B981;
+    --warning: #F59E0B;
+    --error: #EF4444;
+    --neutral-100: #F3F4F6;
+    --neutral-200: #E5E7EB;
+    --neutral-300: #D1D5DB;
+    --neutral-400: #9CA3AF;
+    --neutral-500: #6B7280;
+    --neutral-600: #4B5563;
+    --neutral-700: #374151;
+    --neutral-800: #1F2937;
+    --neutral-900: #111827;
+    --bg-default: #FFFFFF;
+    --bg-paper: #F9FAFB;
+    --bg-alt: #EFF6FF;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--neutral-800);
+    background-color: var(--bg-default);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--neutral-800);
+    font-weight: 600;
+  }
+
+  p {
+    color: var(--neutral-600);
+  }
+}
+
+@layer components {
+  /* Button Components */
+  .btn-primary {
+    @apply bg-primary-main text-white py-2 px-4 rounded-md hover:bg-primary-dark transition-colors;
+    @apply inline-flex items-center gap-2 font-medium text-sm;
+  }
+
+  .btn-secondary {
+    @apply bg-white text-primary-main py-2 px-4 rounded-md border border-primary-main hover:bg-primary-light hover:bg-opacity-20 transition-colors;
+    @apply inline-flex items-center gap-2 font-medium text-sm;
+  }
+
+  .btn-text {
+    @apply bg-transparent text-primary-main py-2 px-4 rounded-md hover:bg-primary-light hover:bg-opacity-10 transition-colors;
+    @apply inline-flex items-center gap-2 font-medium text-sm;
+  }
+
+  /* Card Components */
+  .card {
+    @apply bg-white rounded-lg shadow-sm overflow-hidden;
+  }
+
+  .card-header {
+    @apply p-4 border-b border-neutral-200;
+  }
+
+  .card-content {
+    @apply p-4;
+  }
+
+  .card-footer {
+    @apply p-4 border-t border-neutral-200 flex justify-between items-center;
+  }
+
+  /* Feature Card */
+  .feature-card {
+    @apply bg-gradient-to-r from-primary-light to-secondary-light bg-opacity-10 rounded-lg shadow-sm overflow-hidden;
+  }
+
+  /* Challenge Card */
+  .challenge-card {
+    @apply transition-all duration-300 ease-in-out;
+  }
+  
+  .challenge-card:hover {
+    @apply shadow-md -translate-y-1;
+  }
+
+  /* Badge Item */
+  .badge-item {
+    @apply transition-transform duration-200;
+  }
+  
+  .badge-item:hover {
+    @apply scale-105;
+  }
+
+  /* Reward Card */
+  .reward-card {
+    @apply border-l-4 border-accent-orange transition-all duration-300;
+  }
+  
+  .reward-card:hover {
+    @apply -translate-y-1 shadow-md;
+  }
+
+  /* Form Elements */
+  .form-input {
+    @apply w-full px-3 py-2 border border-neutral-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-main;
+  }
+
+  .form-label {
+    @apply block text-sm font-medium text-neutral-700 mb-1;
+  }
+
+  /* Loading Elements */
+  .loading .content-container {
+    @apply opacity-60 pointer-events-none;
+  }
+
+  .loading-indicator {
+    @apply inline-block h-5 w-5 animate-spin rounded-full border-2 border-solid border-current border-r-transparent;
+  }
+
+  .spinner {
+    @apply h-10 w-10 rounded-full border-4 border-primary-light border-t-primary-main animate-spin;
+  }
+
+  /* Points Badge */
+  .points-badge {
+    @apply bg-primary-light bg-opacity-20 text-primary-dark px-2 py-1 rounded-full text-xs font-medium;
+  }
+
+  /* Grid Layout */
+  .challenge-grid {
+    @apply grid gap-6;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  }
+
+  /* Responsive utilities */
+  .mobile-only {
+    @apply block md:hidden;
+  }
+  
+  .desktop-only {
+    @apply hidden md:block;
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+} 
